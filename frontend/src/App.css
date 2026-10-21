@@ -2561,3 +2561,308 @@ button:focus-visible,
     min-width: 680px;
   }
 }
+/* Collision risk severity indicator */
+.risk-severity {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid #26374d;
+  border-radius: 12px;
+  background: rgba(8, 17, 31, 0.72);
+}
+
+.risk-severity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.risk-severity-header strong {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.risk-severity-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.risk-severity-segment {
+  height: 7px;
+  border-radius: 999px;
+  opacity: 0.25;
+  transition: opacity 180ms ease, box-shadow 180ms ease;
+}
+
+.risk-severity-segment.low {
+  background: #34d399;
+}
+
+.risk-severity-segment.medium {
+  background: #fbbf24;
+}
+
+.risk-severity-segment.high {
+  background: #fb7185;
+}
+
+.risk-severity-track.low .risk-severity-segment.low,
+.risk-severity-track.medium .risk-severity-segment.low,
+.risk-severity-track.medium .risk-severity-segment.medium,
+.risk-severity-track.high .risk-severity-segment.low,
+.risk-severity-track.high .risk-severity-segment.medium,
+.risk-severity-track.high .risk-severity-segment.high {
+  opacity: 1;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.risk-severity-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #8294ad;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .risk-severity-segment {
+    transition: none;
+  }
+}
+/* Risk severity visibility fix */
+.collision-alert-panel .risk-severity {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 70px;
+  flex-shrink: 0;
+}
+
+.collision-alert-panel .risk-severity-track {
+  display: grid !important;
+  min-height: 7px;
+}
+
+.collision-alert-panel .risk-severity-labels {
+  display: flex !important;
+}
+
+
+.secondary-button {
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+  transform: translateY(-1px);
+}
+
+.secondary-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.secondary-button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.secondary-button:disabled {
+  cursor: wait;
+  opacity: 0.85;
+}
+
+.reset-icon-spinning {
+  animation: reset-icon-spin 700ms ease-in-out;
+}
+
+@keyframes reset-icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secondary-button,
+  .reset-icon-spinning {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Admin profile dropdown */
+.topbar-right {
+  position: relative;
+}
+
+.avatar {
+  cursor: pointer;
+  font: inherit;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 230px;
+  padding: 14px;
+  background: #0b1424;
+  border: 1px solid rgba(100, 190, 255, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  animation: profile-dropdown-in 160ms ease-out;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 2px 14px;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #e8f8ff;
+  font-size: 12px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #087ca8, #243c73);
+  border: 1px solid rgba(111, 218, 255, 0.6);
+}
+
+.profile-info strong,
+.profile-info span {
+  display: block;
+}
+
+.profile-info strong {
+  color: #f0f7ff;
+  font-size: 13px;
+}
+
+.profile-info div > span {
+  margin-top: 4px;
+  color: #91a7c2;
+  font-size: 11px;
+}
+
+.profile-logout {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 11px 9px;
+  border: 1px solid rgba(255, 100, 110, 0.15);
+  border-radius: 9px;
+  background: rgba(255, 90, 100, 0.06);
+  color: #ff929a;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.profile-logout:hover {
+  background: rgba(255, 90, 100, 0.14);
+  border-color: rgba(255, 100, 110, 0.4);
+}
+
+@keyframes profile-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-dropdown {
+    animation: none;
+  }
+}
+/* Fix admin profile dropdown placement */
+.topbar {
+  position: relative;
+  overflow: visible !important;
+  z-index: 20;
+}
+
+.topbar-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.topbar-right .avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topbar-right .profile-dropdown {
+  position: absolute !important;
+  top: calc(100% + 12px) !important;
+  right: 0 !important;
+  left: auto !important;
+  width: 250px;
+  box-sizing: border-box;
+  display: block;
+  padding: 14px;
+  background: #0b1424 !important;
+  border: 1px solid rgba(100, 190, 255, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+}
+.profile-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.topbar-right .profile-menu-wrap .profile-dropdown {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  right: 0 !important;
+  left: auto !important;
+  z-index: 9999;
+}
+/* Center OS text inside the profile circle */
+.profile-info .profile-avatar {
+  display: grid !important;
+  place-items: center;
+  text-align: center;
+  line-height: 1;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}

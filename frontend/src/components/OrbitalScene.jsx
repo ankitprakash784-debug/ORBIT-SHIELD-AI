@@ -1,5 +1,5 @@
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Stars } from "@react-three/drei";
 import * as THREE from "three";
@@ -10,7 +10,7 @@ function Earth() {
   const earthRef = useRef(null);
   const atmosphereRef = useRef(null);
   const cloudRef = useRef(null);
-  
+
   const earthTexture = useLoader(
     THREE.TextureLoader,
     "/textures/earth_atmos_2048.jpg",
@@ -25,7 +25,7 @@ function Earth() {
       earthRef.current.rotation.y += delta * 0.035;
     }
 
-   
+
 if (atmosphereRef.current) {
   atmosphereRef.current.rotation.y += delta * 0.01;
 }
@@ -43,11 +43,11 @@ if (cloudRef.current) {
         <sphereGeometry args={[1.38, 96, 96]} />
         <meshStandardMaterial
           map={earthTexture}
-          roughness={0.92}
+          roughness={0.8}
           metalness={0}
         />
       </mesh>
-      
+
 {/* Realistic rotating cloud layer */}
 <mesh ref={cloudRef}>
   <sphereGeometry args={[1.405, 96, 96]} />
@@ -60,7 +60,7 @@ if (cloudRef.current) {
     roughness={1}
   />
 </mesh>
-  
+
 
       {/* Blue atmospheric rim */}
       <mesh ref={atmosphereRef}>
@@ -123,7 +123,7 @@ function SatelliteModel({ color = "#60a5fa" }) {
   return (
     <group rotation={[0.3, 0.4, 0.2]}>
 
-     
+
 {/* Main metallic spacecraft body */}
 <mesh>
   <boxGeometry args={[0.22, 0.19, 0.25]} />
@@ -202,7 +202,7 @@ function SatelliteModel({ color = "#60a5fa" }) {
 </group>
 
 
-      
+
 {/* Right solar panel with grid lines */}
 <group position={[0.3, 0, 0]}>
   <mesh>
@@ -280,7 +280,7 @@ function DebrisModel
         intensity={0.12}
         distance={0.25}
       />
-      
+
       {/* Amber collision warning ring */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.14, 0.004, 8, 64]} />
@@ -301,6 +301,267 @@ function DebrisModel
   );
 }
 
+
+
+
+function NebulaBackground() {
+  const nebulaTexture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 512;
+
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, 512, 512);
+
+    // Soft blue-purple nebula clouds
+    const clouds = [
+      { x: 110, y: 180, r: 175, color: "45, 100, 255", a: 0.24 },
+      { x: 275, y: 230, r: 205, color: "135, 55, 210", a: 0.18 },
+      { x: 385, y: 150, r: 155, color: "30, 155, 230", a: 0.17 },
+      { x: 225, y: 355, r: 160, color: "90, 70, 200", a: 0.15 },
+      { x: 95, y: 345, r: 115, color: "25, 85, 190", a: 0.13 },
+    ];
+
+    clouds.forEach(({ x, y, r, color, a }) => {
+      const gradient = ctx.createRadialGradient(x, y, 2, x, y, r);
+      gradient.addColorStop(0, `rgba(${color}, ${a})`);
+      gradient.addColorStop(0.4, `rgba(${color}, ${a * 0.5})`);
+      gradient.addColorStop(1, `rgba(${color}, 0)`);
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 512, 512);
+    });
+
+    // Fine soft wisps
+    for (let i = 0; i < 40; i++) {
+      const x = (i * 83 + 37) % 512;
+      const y = (i * 137 + 61) % 512;
+      const radius = 25 + (i % 4) * 14;
+
+      const gradient = ctx.createRadialGradient(
+        x, y, 1,
+        x, y, radius
+      );
+
+      gradient.addColorStop(0, "rgba(100, 160, 255, 0.065)");
+      gradient.addColorStop(1, "rgba(80, 80, 200, 0)");
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    }
+
+    // Apply edge fading ONCE, after all clouds and wisps
+    const edgeFade = ctx.createRadialGradient(
+      256, 256, 70,
+      256, 256, 310
+    );
+
+    edgeFade.addColorStop(0, "rgba(255, 255, 255, 1)");
+    edgeFade.addColorStop(0.55, "rgba(255, 255, 255, 0.85)");
+    edgeFade.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+    ctx.globalCompositeOperation = "destination-in";
+    ctx.fillStyle = edgeFade;
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.globalCompositeOperation = "source-over";
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+  }, []);
+
+  return (
+    <group>
+      <mesh position={[-4, 1.5, -12]} scale={[11, 6, 1]}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial
+          map={nebulaTexture}
+          transparent
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          side={THREE.DoubleSide}
+          toneMapped={false}
+        />
+      </mesh>
+
+      <mesh position={[5, -2, -14]} scale={[8, 6, 1]}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial
+          map={nebulaTexture}
+          transparent
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          side={THREE.DoubleSide}
+          toneMapped={false}
+        />
+      </mesh>
+    </group>
+  );
+}
+
+
+
+function SpaceSun() {
+  return (
+    <group position={[-5.5, 2.8, -6]}>
+      {/* Soft outer glow */}
+      <mesh>
+        <sphereGeometry args={[0.72, 32, 32]} />
+        <meshBasicMaterial
+          color="#ff9b45"
+          transparent
+          opacity={0.07}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+
+
+      {/* Additional soft golden corona */}
+      <mesh scale={[1.35, 1.35, 1.35]}>
+        <sphereGeometry args={[0.72, 32, 32]} />
+        <meshBasicMaterial
+          color="#ffb45c"
+          transparent
+          opacity={0.02}
+          depthWrite={false}
+          side={THREE.BackSide}
+          blending={THREE.AdditiveBlending}
+          toneMapped={false}
+        />
+      </mesh>
+
+
+      {/* Bright solar core */}
+      <mesh>
+        <sphereGeometry args={[0.24, 32, 32]} />
+        <meshBasicMaterial
+          color="#fff0b0"
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Warm solar halo */}
+      <pointLight
+        color="#ffb35c"
+        intensity={2}
+        distance={9}
+        decay={2}
+      />
+    </group>
+  );
+}
+
+
+function DistantPlanets() {
+  return (
+    <group>
+      {/* Distant cratered moon */}
+      <mesh position={[5.1, 2.5, -7.5]}>
+        <sphereGeometry args={[0.38, 32, 32]} />
+        <meshStandardMaterial
+          color="#8b91a5"
+          roughness={1}
+          metalness={0}
+          emissive="#151b2a"
+          emissiveIntensity={0.15}
+        />
+      </mesh>
+
+      {/* Distant reddish planet */}
+      <mesh position={[5.5, -1.9, -8.5]}>
+        <sphereGeometry args={[0.27, 32, 32]} />
+        <meshStandardMaterial
+          color="#b96e48"
+          roughness={0.95}
+          metalness={0}
+          emissive="#35150e"
+          emissiveIntensity={0.18}
+        />
+      </mesh>
+
+      {/* Subtle illumination for distant planets */}
+      <pointLight
+        position={[4, 3, -5]}
+        color="#8ebcff"
+        intensity={0.45}
+        distance={6}
+        decay={2}
+      />
+    </group>
+  );
+}
+
+
+function AsteroidField() {
+  const beltRef = useRef();
+  const asteroids = useMemo(() => {
+    return Array.from({ length: 34 }, (_, i) => {
+      const angle = i * 2.399;
+      const radius = 4.0 + (i % 9) * 0.16;
+      return {
+        position: [
+          Math.cos(angle) * radius,
+          Math.sin(angle * 1.7) * 1.35,
+          -4.5 - (i % 6) * 0.9,
+        ],
+        size: 0.03 + (i % 5) * 0.016,
+        rotation: [angle * 0.7, angle, angle * 0.4],
+        stretch: [
+  0.7 + (i % 4) * 0.18,
+  0.75 + (i % 3) * 0.2,
+  0.8 + (i % 5) * 0.12,
+],
+      };
+    });
+  }, []);
+
+
+  useFrame((_, delta) => {
+    if (beltRef.current) {
+      beltRef.current.rotation.y += delta * 0.035;
+    }
+  });
+
+
+useFrame((_, delta) => {
+  if (!beltRef.current) return;
+
+  beltRef.current.children.forEach((asteroid, index) => {
+    asteroid.rotation.x += delta * (0.08 + (index % 3) * 0.025);
+    asteroid.rotation.z += delta * (0.05 + (index % 4) * 0.02);
+  });
+});
+
+
+  return (
+    <group>
+      {asteroids.map((asteroid, index) => (
+        <mesh
+          key={index}
+          ref={(el) => {
+  if (el) el.userData.asteroidIndex = index;
+}}
+          position={asteroid.position}
+          rotation={asteroid.rotation}
+          scale={asteroid.stretch}
+        >
+          <icosahedronGeometry args={[asteroid.size, 1]} />
+
+<meshStandardMaterial
+  color={index % 3 === 0 ? "#a99b87" : "#7e8999"}
+  roughness={1}
+  metalness={0.05}
+  flatShading
+  emissive="#332d25"
+  emissiveIntensity={0.08}
+/>
+
+        </mesh>
+      ))}
+    </group>
+  );
+}
 
 
 function SceneContents() {
@@ -361,8 +622,16 @@ if (approachMarkerRef.current) {
   return (
     <>
       <color attach="background" args={["#07101e"]} />
-      
+
 <ambientLight intensity={0.55} />
+
+<pointLight
+  position={[-8, 4, -6]}
+  color="#ffbd78"
+  intensity={1.2}
+  distance={18}
+  decay={2}
+/>
 
 <directionalLight
   position={[4, 3, 5]}
@@ -392,6 +661,10 @@ if (approachMarkerRef.current) {
         speed={0.15}
       />
 
+      <NebulaBackground />
+      <SpaceSun />
+      <DistantPlanets />
+      <AsteroidField />
       <Earth />
 
       <OrbitalRing radius={1.65} color="#60a5fa" rotation={[0.7, 0.2, 0.25]} />
@@ -405,7 +678,7 @@ if (approachMarkerRef.current) {
       <group ref={debrisRef}>
        <DebrisModel />
       </group>
-      
+
       {/* Illustrative satellite-to-debris separation line */}
 <line ref={approachLineRef}>
   <bufferGeometry attach="geometry" />

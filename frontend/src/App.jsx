@@ -1,5 +1,6 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import AdminLogin from "./components/AdminLogin";
 import {
   Activity,
   AlertTriangle,
@@ -19,6 +20,7 @@ import {
   Satellite,
   Target,
   XCircle,
+  LogOut,
   Zap,
 } from "lucide-react";
 import { mockScenario } from "./data/mockScenario";
@@ -79,9 +81,39 @@ function ManeuverStatus({ status }) {
 }
 
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [scenario, setScenario] = useState(mockScenario);
   const [selectedOption, setSelectedOption] = useState(null);
   const [showDetails, setShowDetails] = useState(true);
+  const [isResetting, setIsResetting] = useState(false);
+  const [activeSection, setActiveSection] = useState(
+  window.location.hash.replace("#", "") || "overview"
+);
+
+
+useEffect(() => {
+  const sections = ["overview", "conjunction", "maneuvers", "decision"];
+
+  const updateActiveSection = () => {
+    const currentHash = window.location.hash.replace("#", "");
+
+    if (sections.includes(currentHash)) {
+      setActiveSection(currentHash);
+    } else if (!currentHash) {
+      setActiveSection("overview");
+    }
+  };
+
+  window.addEventListener("hashchange", updateActiveSection);
+  updateActiveSection();
+
+  return () => {
+    window.removeEventListener("hashchange", updateActiveSection);
+  };
+}, []);
+
+
 
   const maneuvers = Array.isArray(scenario.maneuvers)
     ? scenario.maneuvers
@@ -107,11 +139,25 @@ function App() {
     maneuvers[0] ??
     null;
 
-  function loadDemoScenario() {
-    setScenario({ ...mockScenario });
-    setSelectedOption(null);
-    setShowDetails(true);
-  }
+
+function loadDemoScenario() {
+  if (isResetting) return;
+
+  setIsResetting(true);
+  setScenario({ ...mockScenario });
+  setSelectedOption(null);
+  setShowDetails(true);
+
+  window.setTimeout(() => {
+    setIsResetting(false);
+  }, 700);
+}
+
+
+if (!isLoggedIn) {
+  return <AdminLogin onLogin={() => setIsLoggedIn(true)} />;
+}
+
 
   return (
     <div className="app-shell">
@@ -129,20 +175,33 @@ function App() {
         <div className="sidebar-section-label">OPERATIONS</div>
 
         <nav className="sidebar-nav" aria-label="Main navigation">
-          <a className="nav-item active" href="#overview">
+
             <Activity size={18} />
+           <a
+             className={`nav-item ${activeSection === "overview" ? "active" : ""}`}
+             href="#overview"
+         >
             <span>Mission overview</span>
             <span className="nav-indicator" />
           </a>
-          <a className="nav-item" href="#conjunction">
+          <a
+            className={`nav-item ${activeSection === "conjunction" ? "active" : ""}`}
+            href="#conjunction"
+         >
             <Radar size={18} />
             <span>Conjunction analysis</span>
           </a>
-          <a className="nav-item" href="#maneuvers">
+          <a
+            className={`nav-item ${activeSection === "maneuvers" ? "active" : ""}`}
+            href="#maneuvers"
+          >
             <Crosshair size={18} />
             <span>Maneuver planner</span>
           </a>
-          <a className="nav-item" href="#decision">
+          <a
+            className={`nav-item ${activeSection === "decision" ? "active" : ""}`}
+            href="#decision"
+          >
             <ShieldCheck size={18} />
             <span>Decision report</span>
           </a>
@@ -177,13 +236,51 @@ function App() {
             <strong>Overview</strong>
           </div>
 
-          <div className="topbar-right">
-            <span className="environment-badge">
-              <CircleDot size={12} />
-              ILLUSTRATIVE DATA
-            </span>
-            <span className="avatar">OS</span>
+
+<div className="topbar-right">
+  <span className="environment-badge">
+    <CircleDot size={12} />
+    ILLUSTRATIVE DATA
+  </span>
+
+  <div className="profile-menu-wrap">
+    <button
+      type="button"
+      className="avatar"
+      onClick={() => setIsProfileOpen((open) => !open)}
+      aria-label="Open admin profile"
+      aria-expanded={isProfileOpen}
+    >
+     <div className="profile-menu-wrap"></div>
+      OS
+    </button>
+
+    {isProfileOpen && (
+      <div className="profile-dropdown">
+        <div className="profile-info">
+          <span className="profile-avatar">OS</span>
+          <div>
+            <strong>Orbit Admin</strong>
+            <span>Administrator</span>
           </div>
+        </div>
+
+        <button
+          type="button"
+          className="profile-logout"
+          onClick={() => {
+            setIsProfileOpen(false);
+            setIsLoggedIn(false);
+          }}
+        >
+          <LogOut size={16} />
+          <span>Log out</span>
+        </button>
+      </div>
+    )}
+  </div>
+</div>
+
         </header>
 
         <section className="page-heading">
@@ -198,10 +295,20 @@ function App() {
             </p>
           </div>
 
-          <button className="secondary-button" onClick={loadDemoScenario}>
-            <RefreshCw size={15} />
-            Reset demo
-          </button>
+
+<button
+  className={`secondary-button ${isResetting ? "is-resetting" : ""}`}
+  onClick={loadDemoScenario}
+  disabled={isResetting}
+  aria-label="Reset demo scenario"
+>
+  <RefreshCw
+    size={15}
+    className={isResetting ? "reset-icon-spinning" : ""}
+  />
+  {isResetting ? "Resetting..." : "Reset demo"}
+</button>
+
         </section>
 
         <section className="scenario-toolbar" aria-label="Scenario controls">
@@ -299,7 +406,7 @@ function App() {
               <span className="illustration-chip">ILLUSTRATIVE</span>
             </div>
 
-            
+
 <div className="orbit-visual three-visual">
   <OrbitalScene />
 </div>
@@ -326,12 +433,43 @@ function App() {
             <div className="panel-kicker">CONJUNCTION MONITOR</div>
             <h2>Collision Alert</h2>
           </div>
-          <span className="risk-badge risk-high">
-            <ShieldAlert size={16} />
-            {String(scenario.risk_level ?? "UNKNOWN").toUpperCase()}
-          </span>
+          <span
+ className={`risk-badge ${String(
+  scenario.risk_level ?? "unknown"
+).toLowerCase()}`}
+>
+  <ShieldAlert size={16} />
+  {String(scenario.risk_level ?? "UNKNOWN").toUpperCase()}
+</span>
         </div>
+<div className="risk-severity">
+  <div className="risk-severity-header">
+    <span className="field-label">Risk severity</span>
+    <strong>
+      {String(scenario.risk_level ?? "UNKNOWN").toUpperCase()}
+    </strong>
+  </div>
 
+  <div
+    className={`risk-severity-track ${String(
+      scenario.risk_level ?? "unknown"
+    ).toLowerCase()}`}
+    role="img"
+    aria-label={`Illustrative risk severity: ${String(
+      scenario.risk_level ?? "UNKNOWN"
+    ).toUpperCase()}`}
+  >
+    <span className="risk-severity-segment low" />
+    <span className="risk-severity-segment medium" />
+    <span className="risk-severity-segment high" />
+  </div>
+
+  <div className="risk-severity-labels">
+    <span>LOW</span>
+    <span>MEDIUM</span>
+    <span>HIGH</span>
+  </div>
+</div>
         <div className="collision-alert-metrics">
           <div className="collision-alert-metric">
             <span className="field-label">Time to closest approach</span>
@@ -347,7 +485,7 @@ function App() {
           <span className="illustrative-dot" />
           Illustrative scenario · Not live tracking
         </div>
-        
+
             {recommendedManeuver && (
               <div className="collision-recommendation">
                 <div className="collision-recommendation-icon">
@@ -380,7 +518,15 @@ function App() {
         <div className="collision-risk-context">
           <div className="collision-risk-context-heading">
             <AlertTriangle size={16} />
-            <strong>Why is this high risk?</strong>
+            <strong>
+  {String(scenario.risk_level ?? "UNKNOWN").toUpperCase() === "HIGH"
+    ? "Why is this high risk?"
+    : String(scenario.risk_level ?? "UNKNOWN").toUpperCase() === "MEDIUM"
+      ? "Why is this medium risk?"
+      : String(scenario.risk_level ?? "UNKNOWN").toUpperCase() === "LOW"
+        ? "Why is this low risk?"
+        : "Risk assessment context"}
+</strong>
           </div>
 
           <p>
@@ -416,7 +562,7 @@ function App() {
                     <ShieldCheck size={23} />
                   </div>
                   <div>
-                    <span>MOCK RECOMMENDATION</span>
+                    <span>DEMO MODE · NOT BACKEND-VERIFIED</span>
                     <h3>Option {recommendedManeuver.option}</h3>
                     <p>
                       Marked acceptable by the illustrative screening result.
@@ -554,7 +700,7 @@ function App() {
             </table>
           </div>
 
-         
+
           {activeManeuver && (
             <div className="candidate-detail">
               <div className="candidate-detail-icon">
