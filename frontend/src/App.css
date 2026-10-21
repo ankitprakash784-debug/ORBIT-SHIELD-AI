@@ -2866,3 +2866,598 @@ button:focus-visible,
   box-sizing: border-box;
   flex-shrink: 0;
 }
+/* Show the navigation indicator only for the active item */
+.sidebar-nav .nav-item .nav-indicator {
+  opacity: 0;
+}
+
+.sidebar-nav .nav-item.active .nav-indicator {
+  opacity: 1;
+}
+/* Premium ORBIT-SHIELD sidebar footer */
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 10px 12px;
+  border-top: 1px solid rgba(117, 169, 216, 0.18);
+}
+
+.sidebar-footer .footer-symbol {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(
+    145deg,
+    rgba(82, 112, 226, 0.25),
+    rgba(30, 60, 116, 0.22)
+  );
+  border: 1px solid rgba(128, 151, 255, 0.22);
+  color: #a7c8ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.sidebar-footer > div:last-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-footer strong {
+  color: #e7efff;
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.sidebar-footer span {
+  color: #8298b6;
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+}
+
+/* =========================================
+   ORBIT-SHIELD AI — GLASS DASHBOARD THEME
+   ========================================= */
+
+/* Subtle space backdrop behind transparent panels */
+.app-shell {
+  background:
+    radial-gradient(
+      ellipse at 75% 0%,
+      rgba(37, 117, 180, 0.13),
+      transparent 42%
+    ),
+    linear-gradient(135deg, #050c16 0%, #081321 52%, #050c16 100%);
+}
+
+/* Glass sidebar and main workspace */
+.app-shell .sidebar,
+.app-shell .main-content {
+  background-color: rgba(5, 13, 25, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Transparent top navigation */
+.app-shell .topbar {
+  background: rgba(6, 15, 28, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(115, 184, 235, 0.18);
+}
+
+/* Scenario toolbar and expanded details */
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details {
+  background: rgba(13, 28, 46, 0.60);
+  border-color: rgba(112, 178, 225, 0.23);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Glass metric cards */
+.app-shell .metric-card {
+  background: rgba(12, 25, 42, 0.62);
+  border-color: rgba(112, 178, 225, 0.23);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.app-shell .metric-card:hover {
+  background: rgba(16, 34, 55, 0.72);
+  border-color: rgba(94, 207, 255, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* Glass panels: orbital view, collision alert and decision report */
+.app-shell .panel {
+  background-color: rgba(10, 22, 38, 0.64);
+  border-color: rgba(112, 178, 225, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    0 10px 30px rgba(0, 0, 0, 0.13);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Preserve the collision alert's red danger identity */
+.app-shell .collision-alert-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(48, 21, 37, 0.72),
+    rgba(11, 23, 39, 0.67)
+  );
+  border-color: rgba(255, 105, 137, 0.34);
+}
+
+/* Inner glass surfaces */
+.app-shell .risk-severity,
+.app-shell .candidate-detail,
+.app-shell .system-status {
+  background-color: rgba(15, 30, 49, 0.58);
+  border-color: rgba(112, 178, 225, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Sidebar navigation: subtle glass on hover */
+.app-shell .nav-item:hover {
+  background: rgba(35, 91, 125, 0.20);
+  border-color: rgba(93, 203, 255, 0.22);
+}
+
+/* Keep the selected navigation item clearly visible */
+.app-shell .nav-item.active {
+  background: linear-gradient(
+    105deg,
+    rgba(26, 106, 139, 0.34),
+    rgba(14, 48, 73, 0.42)
+  );
+  border-color: rgba(87, 216, 255, 0.42);
+}
+
+/* Glass treatment stays readable for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .metric-card {
+    transition: none;
+  }
+}
+
+/* ORBIT-SHIELD AI — stronger glass effect */
+.app-shell .main-content {
+  background:
+    radial-gradient(
+      ellipse at 78% 8%,
+      rgba(22, 112, 176, 0.18),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 25% 55%,
+      rgba(20, 76, 126, 0.12),
+      transparent 42%
+    ),
+    rgba(5, 12, 23, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.app-shell .sidebar {
+  background: rgba(5, 13, 25, 0.67);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.app-shell .topbar {
+  background: rgba(6, 15, 28, 0.42);
+}
+
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details {
+  background: rgba(13, 28, 46, 0.40);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.app-shell .metric-card {
+  background: rgba(12, 25, 42, 0.40);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(112, 195, 240, 0.26);
+}
+
+.app-shell .metric-card:hover {
+  background: rgba(16, 34, 55, 0.55);
+}
+
+.app-shell .panel {
+  background: rgba(10, 22, 38, 0.42);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(112, 195, 240, 0.25);
+}
+
+.app-shell .collision-alert-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(58, 23, 42, 0.54),
+    rgba(11, 23, 39, 0.45)
+  );
+  border-color: rgba(255, 105, 137, 0.38);
+}
+
+.app-shell .risk-severity,
+.app-shell .candidate-detail {
+  background: rgba(15, 30, 49, 0.40);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Stronger glass finish for the dashboard */
+.app-shell .main-content {
+  background:
+    radial-gradient(
+      circle at 78% 12%,
+      rgba(24, 127, 194, 0.20),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 25% 72%,
+      rgba(20, 78, 142, 0.16),
+      transparent 42%
+    ),
+    rgba(5, 12, 23, 0.94);
+}
+
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details,
+.app-shell .metric-card,
+.app-shell .panel,
+.app-shell .candidate-detail,
+.app-shell .risk-severity {
+  background-color: rgba(9, 22, 39, 0.30);
+  border-color: rgba(116, 198, 242, 0.28);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 8px 26px rgba(0, 0, 0, 0.14);
+}
+
+.app-shell .collision-alert-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(64, 24, 44, 0.55),
+    rgba(10, 23, 39, 0.40)
+  );
+  border-color: rgba(255, 105, 137, 0.38);
+}
+
+.app-shell .metric-card:hover {
+  background-color: rgba(18, 42, 65, 0.48);
+  border-color: rgba(92, 210, 255, 0.42);
+}
+
+/* Final transparency tuning */
+.app-shell .main-content {
+  background:
+    radial-gradient(
+      ellipse at 78% 8%,
+      rgba(24, 127, 194, 0.20),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 25% 72%,
+      rgba(20, 78, 142, 0.16),
+      transparent 42%
+    ),
+    rgba(5, 12, 23, 0.62) !important;
+}
+
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details,
+.app-shell .metric-card,
+.app-shell .panel,
+.app-shell .candidate-detail,
+.app-shell .risk-severity {
+  background: rgba(12, 25, 42, 0.30) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+/* Preserve the red collision-warning glass */
+.app-shell .collision-alert-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(64, 24, 44, 0.62),
+    rgba(10, 23, 39, 0.46)
+  ) !important;
+}
+/* ORBIT-SHIELD AI — Space image background */
+.app-shell .main-content {
+  background-image:
+    linear-gradient(
+      rgba(4, 10, 21, 0.58),
+      rgba(4, 10, 21, 0.66)
+    ),
+    url("/dashboard-space-bg.png");
+
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: fixed, fixed;
+}
+/* Final override: dashboard space background */
+
+/* Final override: dashboard space background */
+.app-shell .main-content {
+  background-image:
+    linear-gradient(
+      rgba(3, 9, 19, 0.22),
+      rgba(3, 9, 19, 0.32)
+    ),
+    url("/dashboard-space-bg.png") !important;
+
+  background-size: cover, cover !important;
+  background-position: center center, center center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-attachment: fixed, fixed !important;
+  background-color: #050c16 !important;
+}
+/* Fine-tune the space glass effect */
+.app-shell .main-content {
+  background-image:
+    linear-gradient(
+      rgba(3, 9, 19, 0.12),
+      rgba(3, 9, 19, 0.22)
+    ),
+    url("/dashboard-space-bg.png") !important;
+  background-size: cover, cover !important;
+  background-position: center center, center center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-attachment: fixed, fixed !important;
+}
+
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details,
+.app-shell .metric-card,
+.app-shell .panel:not(.collision-alert-panel),
+.app-shell .candidate-detail,
+.app-shell .risk-severity {
+  background-color: rgba(8, 19, 34, 0.22) !important;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Final glass surfaces — let the space image show through */
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details,
+.app-shell .metric-card,
+.app-shell .panel:not(.collision-alert-panel),
+.app-shell .candidate-detail,
+.app-shell .risk-severity {
+  background: rgba(8, 19, 34, 0.38) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border-color: rgba(116, 198, 242, 0.30);
+}
+
+/* Preserve the collision alert's red glass identity */
+.app-shell .collision-alert-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(64, 24, 44, 0.58),
+    rgba(10, 23, 39, 0.40)
+  ) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-color: rgba(255, 105, 137, 0.42);
+}
+
+/* ORBIT-SHIELD AI — extra transparent glass panels */
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details,
+.app-shell .metric-card,
+.app-shell .panel:not(.collision-alert-panel),
+.app-shell .candidate-detail,
+.app-shell .risk-severity {
+  background: rgba(8, 19, 34, 0.12) !important;
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border-color: rgba(116, 198, 242, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 8px 26px rgba(0, 0, 0, 0.10);
+}
+
+/* Keep collision alert transparent, but retain its danger identity */
+.app-shell .collision-alert-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(64, 24, 44, 0.30),
+    rgba(10, 23, 39, 0.18)
+  ) !important;
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border-color: rgba(255, 105, 137, 0.42);
+}
+
+/* Keep text and controls above translucent surfaces */
+.app-shell .metric-card,
+.app-shell .panel,
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details {
+  position: relative;
+}
+
+/* ORBIT-SHIELD — refined transparent glass */
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details,
+.app-shell .metric-card,
+.app-shell .panel:not(.collision-alert-panel),
+.app-shell .candidate-detail,
+.app-shell .risk-severity {
+  background: rgba(8, 19, 34, 0.07) !important;
+  backdrop-filter: blur(10px) saturate(155%);
+  -webkit-backdrop-filter: blur(10px) saturate(155%);
+  border-color: rgba(116, 198, 242, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 8px 24px rgba(0, 0, 0, 0.10);
+}
+
+/* Keep the collision alert glassy but visibly red */
+.app-shell .collision-alert-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(64, 24, 44, 0.26),
+    rgba(10, 23, 39, 0.14)
+  ) !important;
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border-color: rgba(255, 105, 137, 0.44);
+}
+
+/* ORBIT-SHIELD AI — ultra-transparent glass */
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details,
+.app-shell .metric-card,
+.app-shell .panel:not(.collision-alert-panel),
+.app-shell .candidate-detail,
+.app-shell .risk-severity {
+  background: rgba(8, 19, 34, 0.025) !important;
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  border-color: rgba(133, 207, 247, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Transparent red glass for collision alert */
+.app-shell .collision-alert-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(64, 24, 44, 0.18),
+    rgba(10, 23, 39, 0.08)
+  ) !important;
+  backdrop-filter: blur(8px) saturate(155%);
+  -webkit-backdrop-filter: blur(8px) saturate(155%);
+  border-color: rgba(255, 105, 137, 0.44);
+}
+
+/* Slightly clearer glass — final adjustment */
+.app-shell .scenario-toolbar,
+.app-shell .scenario-details,
+.app-shell .metric-card,
+.app-shell .panel:not(.collision-alert-panel),
+.app-shell .candidate-detail,
+.app-shell .risk-severity {
+  background: rgba(8, 19, 34, 0) !important;
+  backdrop-filter: blur(7px) saturate(165%);
+  -webkit-backdrop-filter: blur(7px) saturate(165%);
+  border-color: rgba(133, 207, 247, 0.36);
+}
+
+/* Keep a subtle red tint on the collision alert */
+.app-shell .collision-alert-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(64, 24, 44, 0.14),
+    rgba(10, 23, 39, 0.06)
+  ) !important;
+  backdrop-filter: blur(7px) saturate(155%);
+  -webkit-backdrop-filter: blur(7px) saturate(155%);
+  border-color: rgba(255, 105, 137, 0.44);
+}
+
+/* Subtle risk severity glow — space theme */
+.app-shell .risk-severity-segment {
+  box-shadow: 0 0 3px rgba(100, 190, 255, 0.12) !important;
+  filter: none !important;
+}
+
+.app-shell .risk-severity-track {
+  box-shadow: none !important;
+}
+
+/* Earth zoom controls — blue glass style */
+.earth-zoom-controls {
+  position: absolute;
+  right: 18px;
+  top: auto;
+  bottom: 18px;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.earth-zoom-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid rgba(106, 206, 255, 0.42);
+  background: rgba(7, 23, 42, 0.62);
+  color: #c3edff;
+  font-family: inherit;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.earth-zoom-button:hover {
+  background: rgba(20, 78, 111, 0.78);
+  border-color: rgba(125, 224, 255, 0.8);
+  box-shadow: 0 0 12px rgba(55, 190, 255, 0.18);
+  transform: scale(1.05);
+}
+
+.earth-zoom-button:active {
+  transform: scale(0.96);
+}
+
+.earth-zoom-button:focus-visible {
+  outline: 2px solid #75ddff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .earth-zoom-button {
+    transition: none;
+  }
+}

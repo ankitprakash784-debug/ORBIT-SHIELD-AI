@@ -139,7 +139,7 @@ useEffect(() => {
     maneuvers[0] ??
     null;
 
-
+ 
 function loadDemoScenario() {
   if (isResetting) return;
 
@@ -174,38 +174,46 @@ if (!isLoggedIn) {
 
         <div className="sidebar-section-label">OPERATIONS</div>
 
-        <nav className="sidebar-nav" aria-label="Main navigation">
+        
+<nav className="sidebar-nav" aria-label="Main navigation">
+  <a
+    className={`nav-item ${activeSection === "overview" ? "active" : ""}`}
+    href="#overview"
+  >
+    <Activity size={18} />
+    <span>Mission overview</span>
+    <span className="nav-indicator" />
+  </a>
 
-            <Activity size={18} />
-           <a
-             className={`nav-item ${activeSection === "overview" ? "active" : ""}`}
-             href="#overview"
-         >
-            <span>Mission overview</span>
-            <span className="nav-indicator" />
-          </a>
-          <a
-            className={`nav-item ${activeSection === "conjunction" ? "active" : ""}`}
-            href="#conjunction"
-         >
-            <Radar size={18} />
-            <span>Conjunction analysis</span>
-          </a>
-          <a
-            className={`nav-item ${activeSection === "maneuvers" ? "active" : ""}`}
-            href="#maneuvers"
-          >
-            <Crosshair size={18} />
-            <span>Maneuver planner</span>
-          </a>
-          <a
-            className={`nav-item ${activeSection === "decision" ? "active" : ""}`}
-            href="#decision"
-          >
-            <ShieldCheck size={18} />
-            <span>Decision report</span>
-          </a>
-        </nav>
+  <a
+    className={`nav-item ${activeSection === "conjunction" ? "active" : ""}`}
+    href="#conjunction"
+    onClick={() => setShowDetails(true)}
+  >
+    <Radar size={18} />
+    <span>Conjunction analysis</span>
+    <span className="nav-indicator" />
+  </a>
+
+  <a
+    className={`nav-item ${activeSection === "maneuvers" ? "active" : ""}`}
+    href="#maneuvers"
+  >
+    <Crosshair size={18} />
+    <span>Maneuver planner</span>
+    <span className="nav-indicator" />
+  </a>
+
+  <a
+    className={`nav-item ${activeSection === "decision" ? "active" : ""}`}
+    href="#decision"
+  >
+    <ShieldCheck size={18} />
+    <span>Decision report</span>
+    <span className="nav-indicator" />
+  </a>
+</nav>
+
 
         <div className="sidebar-section-label system-label">SYSTEM</div>
 
@@ -236,7 +244,7 @@ if (!isLoggedIn) {
             <strong>Overview</strong>
           </div>
 
-
+          
 <div className="topbar-right">
   <span className="environment-badge">
     <CircleDot size={12} />
@@ -295,7 +303,7 @@ if (!isLoggedIn) {
             </p>
           </div>
 
-
+          
 <button
   className={`secondary-button ${isResetting ? "is-resetting" : ""}`}
   onClick={loadDemoScenario}
@@ -406,7 +414,7 @@ if (!isLoggedIn) {
               <span className="illustration-chip">ILLUSTRATIVE</span>
             </div>
 
-
+            
 <div className="orbit-visual three-visual">
   <OrbitalScene />
 </div>
@@ -485,7 +493,7 @@ if (!isLoggedIn) {
           <span className="illustrative-dot" />
           Illustrative scenario · Not live tracking
         </div>
-
+        
             {recommendedManeuver && (
               <div className="collision-recommendation">
                 <div className="collision-recommendation-icon">
@@ -700,7 +708,7 @@ if (!isLoggedIn) {
             </table>
           </div>
 
-
+         
           {activeManeuver && (
             <div className="candidate-detail">
               <div className="candidate-detail-icon">

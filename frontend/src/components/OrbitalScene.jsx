@@ -1,7 +1,7 @@
 
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Stars } from "@react-three/drei";
+import { Html, OrbitControls, Stars } from "@react-three/drei";
 import * as THREE from "three";
 import { useLoader } from "@react-three/fiber";
 
@@ -10,7 +10,7 @@ function Earth() {
   const earthRef = useRef(null);
   const atmosphereRef = useRef(null);
   const cloudRef = useRef(null);
-
+  
   const earthTexture = useLoader(
     THREE.TextureLoader,
     "/textures/earth_atmos_2048.jpg",
@@ -25,7 +25,7 @@ function Earth() {
       earthRef.current.rotation.y += delta * 0.035;
     }
 
-
+   
 if (atmosphereRef.current) {
   atmosphereRef.current.rotation.y += delta * 0.01;
 }
@@ -47,7 +47,7 @@ if (cloudRef.current) {
           metalness={0}
         />
       </mesh>
-
+      
 {/* Realistic rotating cloud layer */}
 <mesh ref={cloudRef}>
   <sphereGeometry args={[1.405, 96, 96]} />
@@ -60,7 +60,7 @@ if (cloudRef.current) {
     roughness={1}
   />
 </mesh>
-
+  
 
       {/* Blue atmospheric rim */}
       <mesh ref={atmosphereRef}>
@@ -123,7 +123,7 @@ function SatelliteModel({ color = "#60a5fa" }) {
   return (
     <group rotation={[0.3, 0.4, 0.2]}>
 
-
+     
 {/* Main metallic spacecraft body */}
 <mesh>
   <boxGeometry args={[0.22, 0.19, 0.25]} />
@@ -202,7 +202,7 @@ function SatelliteModel({ color = "#60a5fa" }) {
 </group>
 
 
-
+      
 {/* Right solar panel with grid lines */}
 <group position={[0.3, 0, 0]}>
   <mesh>
@@ -280,7 +280,7 @@ function DebrisModel
         intensity={0.12}
         distance={0.25}
       />
-
+      
       {/* Amber collision warning ring */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.14, 0.004, 8, 64]} />
@@ -516,14 +516,14 @@ function AsteroidField() {
     });
   }, []);
 
-
+  
   useFrame((_, delta) => {
     if (beltRef.current) {
       beltRef.current.rotation.y += delta * 0.035;
     }
   });
 
-
+  
 useFrame((_, delta) => {
   if (!beltRef.current) return;
 
@@ -547,7 +547,7 @@ useFrame((_, delta) => {
           scale={asteroid.stretch}
         >
           <icosahedronGeometry args={[asteroid.size, 1]} />
-
+          
 <meshStandardMaterial
   color={index % 3 === 0 ? "#a99b87" : "#7e8999"}
   roughness={1}
@@ -565,10 +565,34 @@ useFrame((_, delta) => {
 
 
 function SceneContents() {
+  const controlsRef = useRef(null);
   const satelliteRef = useRef(null);
   const debrisRef = useRef(null);
   const approachLineRef = useRef(null);
   const approachMarkerRef = useRef(null);
+
+
+  const zoomCamera = (zoomIn) => {
+    const controls = controlsRef.current;
+    if (!controls) return;
+
+    const camera = controls.object;
+    const target = controls.target;
+    const offset = camera.position.clone().sub(target);
+    const currentDistance = offset.length();
+
+    const minDistance = 4.2;
+    const maxDistance = 8;
+    const nextDistance = zoomIn
+      ? Math.max(minDistance, currentDistance * 0.8)
+      : Math.min(maxDistance, currentDistance / 0.8);
+
+    offset.setLength(nextDistance);
+    camera.position.copy(target.clone().add(offset));
+    controls.update();
+  };
+
+
   useFrame((state) => {
     const t = state.clock.elapsedTime;
 
@@ -622,7 +646,7 @@ if (approachMarkerRef.current) {
   return (
     <>
       <color attach="background" args={["#07101e"]} />
-
+      
 <ambientLight intensity={0.55} />
 
 <pointLight
@@ -661,7 +685,7 @@ if (approachMarkerRef.current) {
         speed={0.15}
       />
 
-      <NebulaBackground />
+      <NebulaBackground /> 
       <SpaceSun />
       <DistantPlanets />
       <AsteroidField />
@@ -678,7 +702,7 @@ if (approachMarkerRef.current) {
       <group ref={debrisRef}>
        <DebrisModel />
       </group>
-
+      
       {/* Illustrative satellite-to-debris separation line */}
 <line ref={approachLineRef}>
   <bufferGeometry attach="geometry" />
@@ -705,7 +729,35 @@ if (approachMarkerRef.current) {
   distance={0.8}
 />
 
+
+<Html fullscreen>
+  <div className="earth-zoom-controls">
+    <button
+      type="button"
+      className="earth-zoom-button"
+      onClick={() => zoomCamera(true)}
+      aria-label="Zoom in on Earth"
+      title="Zoom in"
+    >
+      +
+    </button>
+
+    <button
+      type="button"
+      className="earth-zoom-button"
+      onClick={() => zoomCamera(false)}
+      aria-label="Zoom out from Earth"
+      title="Zoom out"
+    >
+      −
+    </button>
+  </div>
+</Html>
+
+
+
       <OrbitControls
+        ref={controlsRef}
         enablePan={false}
         minDistance={4.2}
         maxDistance={8}
