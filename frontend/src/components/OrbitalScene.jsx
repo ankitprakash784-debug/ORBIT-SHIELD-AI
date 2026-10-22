@@ -42,10 +42,10 @@ if (cloudRef.current) {
       <mesh ref={earthRef}>
         <sphereGeometry args={[1.38, 96, 96]} />
         <meshStandardMaterial
-          map={earthTexture}
-          roughness={0.8}
-          metalness={0}
-        />
+  map={earthTexture}
+  roughness={0.8}
+  metalness={0}
+/>
       </mesh>
       
 {/* Realistic rotating cloud layer */}

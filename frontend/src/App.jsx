@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import AdminLogin from "./components/AdminLogin";
+import MissionControl from "./components/MissionControl";
 import {
   Activity,
   AlertTriangle,
@@ -82,6 +83,7 @@ function ManeuverStatus({ status }) {
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [dashboardMode] = useState("mission-control");
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [scenario, setScenario] = useState(mockScenario);
   const [selectedOption, setSelectedOption] = useState(null);
@@ -158,6 +160,13 @@ if (!isLoggedIn) {
   return <AdminLogin onLogin={() => setIsLoggedIn(true)} />;
 }
 
+if (dashboardMode === "mission-control") {
+  return (
+    <MissionControl
+      onLogout={() => setIsLoggedIn(false)}
+    />
+  );
+}
 
   return (
     <div className="app-shell">
