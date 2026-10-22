@@ -25,7 +25,17 @@ import {
   Target,
   XCircle,
 } from "lucide-react";
+import {
+  ComposableMap,
+  Geographies,
+  Geography,
+  Graticule,
+  Line,
+  Marker,
+  Sphere,
+} from "react-simple-maps";
 
+import worldAtlas from "world-atlas/countries-110m.json";
 import OrbitalScene from "./OrbitalScene";
 import { mockScenario } from "../data/mockScenario";
 
@@ -61,109 +71,196 @@ function Metric({ label, value, unit, icon: Icon, tone = "blue" }) {
 }
 
 function WorldMap() {
+  const targets = Array.isArray(mockScenario.tracking_targets)
+    ? mockScenario.tracking_targets.filter(
+        (target) =>
+          Number.isFinite(target.longitude) &&
+          Number.isFinite(target.latitude)
+      )
+    : [];
+
+  const cyanTrack = [
+    [-165, -8],
+    [-140, 22],
+    [-102, 36],
+    [-65, 23],
+    [-28, 4],
+    [10, -12],
+    [44, -25],
+    [78, -10],
+    [118, 24],
+    [150, 38],
+    [170, 20],
+  ];
+
+  const amberTrack = [
+    [-150, 48],
+    [-120, 10],
+    [-82, -18],
+    [-40, -35],
+    [0, -32],
+    [35, -15],
+    [70, 17],
+    [105, 46],
+    [135, 28],
+    [165, -8],
+  ];
+
   return (
     <div className="mc-map-canvas">
-      <svg
-        viewBox="0 0 720 300"
+      <ComposableMap
         className="mc-world-svg"
-        role="img"
-        aria-label="Illustrative world map and satellite ground track"
+        width={720}
+        height={300}
+        projection="geoEqualEarth"
+        projectionConfig={{
+          scale: 108,
+          center: [0, 0],
+        }}
+        aria-label="Illustrative geographic world map with satellite ground tracks"
       >
-        <defs>
-          <pattern
-            id="mc-map-grid"
-            width="36"
-            height="30"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 36 0 L 0 0 0 30"
-              fill="none"
-              stroke="rgba(88,175,220,0.13)"
-              strokeWidth="0.8"
-            />
-          </pattern>
-          <linearGradient id="mc-continent" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#235c78" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#142e49" stopOpacity="0.6" />
-          </linearGradient>
-        </defs>
+        <Sphere
+          fill="#061525"
+          stroke="#3989b0"
+          strokeWidth={0.65}
+        />
 
-        <rect width="720" height="300" fill="url(#mc-map-grid)" />
+        <Geographies geography={worldAtlas}>
+          {({ geographies }) =>
+            geographies.map((geography) => (
+              <Geography
+  key={geography.rsmKey}
+  geography={geography}
+  className="mc-map-country"
+  fill="#315d76"
+  stroke="#76b7d3"
+  strokeWidth={0.55}
+/>
+            ))
+          }
+        </Geographies>
 
-        <g fill="url(#mc-continent)" stroke="#50b8e1" strokeOpacity="0.35">
-          <path d="M65 60 L92 37 132 34 157 51 183 53 203 77 183 99 159 103 144 127 128 149 109 133 102 109 79 94Z" />
-          <path d="M161 145 L188 151 205 178 199 208 183 239 169 269 152 239 147 204 135 179Z" />
-          <path d="M276 69 L308 50 338 59 357 80 344 101 319 103 301 91Z" />
-          <path d="M316 112 L349 106 377 126 382 165 362 209 344 241 325 217 312 181 294 149Z" />
-          <path d="M365 65 L404 44 446 50 472 69 499 71 520 91 552 95 570 114 545 132 515 123 489 145 461 135 434 124 414 104 386 101Z" />
-          <path d="M492 151 L516 140 539 155 549 184 532 207 508 194 496 174Z" />
-          <path d="M573 210 L599 201 624 217 616 237 585 241 568 225Z" />
-          <path d="M620 92 L645 83 665 101 658 119 637 121 623 109Z" />
-        </g>
+        <Graticule
+          stroke="rgba(100, 181, 218, 0.15)"
+          strokeWidth={0.45}
+          step={[20, 20]}
+        />
 
-        <g fill="none" strokeLinecap="round">
-          <path
-            d="M40 182 C150 42, 260 40, 360 136 S550 242, 680 85"
-            stroke="#4bdbf1"
-            strokeWidth="2"
-            strokeDasharray="7 7"
-            opacity="0.85"
+        {cyanTrack.slice(1).map((point, index) => (
+          <Line
+            key={`cyan-track-${index}`}
+            from={cyanTrack[index]}
+            to={point}
+            stroke="#36d8ee"
+            strokeWidth={1.8}
+            strokeDasharray="6 5"
+            strokeLinecap="round"
+            opacity={0.95}
           />
-          <path
-            d="M60 75 C180 235, 325 256, 450 100 S610 65, 670 180"
-            stroke="#f5bd58"
-            strokeWidth="1.5"
-            strokeDasharray="4 8"
-            opacity="0.75"
-          />
-        </g>
-
-        {[
-          [220, 92],
-          [360, 136],
-          [508, 175],
-          [450, 100],
-        ].map(([x, y], index) => (
-          <g key={index}>
-            <circle
-              cx={x}
-              cy={y}
-              r="8"
-              fill="#46d9fa"
-              fillOpacity="0.13"
-            />
-            <circle cx={x} cy={y} r="3" fill="#79e6ff" />
-          </g>
         ))}
 
-        <text x="18" y="22" fill="#80aecb" fontSize="10" letterSpacing="2">
+        {amberTrack.slice(1).map((point, index) => (
+          <Line
+            key={`amber-track-${index}`}
+            from={amberTrack[index]}
+            to={point}
+            stroke="#ffc15c"
+            strokeWidth={1.35}
+            strokeDasharray="3 7"
+            strokeLinecap="round"
+            opacity={0.85}
+          />
+        ))}
+
+        {targets.map((target) => {
+          const isDebris = target.type === "debris";
+          const targetColor = isDebris ? "#ffd17e" : "#70e7ff";
+
+          return (
+            <Marker
+              key={target.id}
+              coordinates={[target.longitude, target.latitude]}
+            >
+              <g>
+                <circle
+                  r={7}
+                  fill={targetColor}
+                  fillOpacity={0.15}
+                />
+                <circle
+                  r={3}
+                  fill={targetColor}
+                  stroke="#e8fbff"
+                  strokeWidth={0.7}
+                />
+                <title>
+                  {target.id} — {target.label} (illustrative)
+                </title>
+              </g>
+            </Marker>
+          );
+        })}
+
+        <text
+          x={18}
+          y={23}
+          fill="#80aecb"
+          fontSize={10}
+          letterSpacing={2}
+        >
           ILLUSTRATIVE GROUND TRACK
         </text>
-        <text x="565" y="284" fill="#80aecb" fontSize="10">
+
+        <text
+          x={565}
+          y={286}
+          fill="#80aecb"
+          fontSize={10}
+        >
           NOT LIVE DATA
         </text>
-      </svg>
+      </ComposableMap>
     </div>
   );
 }
 
 function TrackingRadar() {
+  const targets = Array.isArray(mockScenario.tracking_targets)
+    ? mockScenario.tracking_targets
+    : [];
+
   return (
-    <div className="mc-radar-display">
+    <div
+      className="mc-radar-display"
+      aria-label="Illustrative satellite tracking radar"
+    >
       <div className="mc-radar-grid" />
       <div className="mc-radar-ring mc-radar-ring-one" />
       <div className="mc-radar-ring mc-radar-ring-two" />
       <div className="mc-radar-ring mc-radar-ring-three" />
+
       <div className="mc-radar-crosshair horizontal" />
       <div className="mc-radar-crosshair vertical" />
       <div className="mc-radar-sweep" />
-      <span className="mc-radar-point point-one" />
-      <span className="mc-radar-point point-two" />
-      <span className="mc-radar-point point-three" />
+
+      {targets.map((target, index) => (
+        <span
+          key={target.id}
+          className={`mc-radar-point point-${(index % 3) + 1}`}
+          style={{
+            left: `${target.x}%`,
+            top: `${target.y}%`,
+          }}
+          title={`${target.id} — ${target.label}`}
+          role="img"
+          aria-label={target.label}
+        />
+      ))}
+
       <div className="mc-radar-center">
         <Radar size={21} />
       </div>
+
       <span className="mc-radar-label radar-label-top">90°</span>
       <span className="mc-radar-label radar-label-left">180°</span>
       <span className="mc-radar-label radar-label-right">0°</span>
