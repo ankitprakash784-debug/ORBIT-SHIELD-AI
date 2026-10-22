@@ -70,6 +70,57 @@ function Metric({ label, value, unit, icon: Icon, tone = "blue" }) {
   );
 }
 
+function RiskMeter({ score, compact = false }) {
+  const numericScore = Number(score);
+  const hasScore =
+    score !== null &&
+    score !== undefined &&
+    score !== "" &&
+    Number.isFinite(numericScore);
+
+  const safeScore = hasScore
+    ? Math.min(100, Math.max(0, numericScore))
+    : 0;
+
+  const tone = !hasScore
+    ? "unknown"
+    : safeScore >= 70
+      ? "high"
+      : safeScore >= 35
+        ? "medium"
+        : "low";
+
+  const caption = !hasScore
+    ? "Score unavailable"
+    : safeScore >= 70
+      ? "HIGH RISK"
+      : safeScore >= 35
+        ? "MODERATE RISK"
+        : "LOWER RISK";
+
+  return (
+    <div
+      className={`mc-risk-meter mc-risk-${tone} ${
+        compact ? "mc-risk-meter-compact" : ""
+      }`}
+    >
+      <div
+        className="mc-risk-track"
+        role="progressbar"
+        aria-label="Illustrative risk score"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={hasScore ? safeScore : undefined}
+      >
+        <span style={{ width: `${safeScore}%` }} />
+      </div>
+
+      <span className="mc-risk-caption">{caption}</span>
+    </div>
+  );
+}
+
+
 function WorldMap() {
   const targets = Array.isArray(mockScenario.tracking_targets)
     ? mockScenario.tracking_targets.filter(
@@ -501,6 +552,7 @@ export default function MissionControl({ onLogout }) {
                   <span>Risk score</span>
                   <strong>{selectedManeuver.risk_score ?? "—"}/100</strong>
                 </div>
+                <RiskMeter score={selectedManeuver.risk_score} />
                 <div className="mc-decision-line">
                   <span>Secondary screening</span>
                   <StatusPill
@@ -532,6 +584,94 @@ export default function MissionControl({ onLogout }) {
             </button>
           </section>
         </div>
+
+<section className="mc-glass-panel mc-pipeline-panel">
+  <div className="mc-panel-heading">
+    <div>
+      <span className="mc-eyebrow">AUTONOMOUS WORKFLOW</span>
+      <h2>Mission Decision Pipeline</h2>
+      <p className="mc-muted">
+        From conjunction detection to an explainable maneuver decision.
+      </p>
+    </div>
+    <StatusPill tone="cyan">ILLUSTRATIVE WORKFLOW</StatusPill>
+  </div>
+
+  <div className="mc-pipeline-steps">
+    <article className="mc-pipeline-step">
+      <span className="mc-pipeline-index">01</span>
+      <div className="mc-pipeline-icon">
+        <Crosshair size={20} />
+      </div>
+      <span className="mc-pipeline-state">SCENARIO INPUT</span>
+      <h3>Detect</h3>
+      <p>
+        {mockScenario.tracking_targets?.length ?? 0} illustrative objects
+        configured for the scenario.
+      </p>
+    </article>
+
+    <article className="mc-pipeline-step">
+      <span className="mc-pipeline-index">02</span>
+      <div className="mc-pipeline-icon">
+        <Target size={20} />
+      </div>
+      <span className="mc-pipeline-state">CONJUNCTION ANALYSIS</span>
+      <h3>Predict</h3>
+      <p>
+        TCA: {mockScenario.tca_hours ?? "—"} hrs
+        <br />
+        Miss distance: {mockScenario.miss_distance_km ?? "—"} km
+      </p>
+    </article>
+
+    <article className="mc-pipeline-step">
+      <span className="mc-pipeline-index">03</span>
+      <div className="mc-pipeline-icon">
+        <Orbit size={20} />
+      </div>
+      <span className="mc-pipeline-state">CANDIDATE GENERATION</span>
+      <h3>Generate</h3>
+      <p>{maneuvers.length} illustrative maneuver candidates available.</p>
+    </article>
+
+    <article className="mc-pipeline-step">
+      <span className="mc-pipeline-index">04</span>
+      <div className="mc-pipeline-icon">
+        <ShieldCheck size={20} />
+      </div>
+      <span className="mc-pipeline-state">SECONDARY SCREENING</span>
+      <h3>Screen</h3>
+      <p>
+        {maneuvers.filter(
+          (item) =>
+            String(item.secondary_risk ?? "").toUpperCase() === "PASS"
+        ).length}{" "}
+        candidates pass the illustrative secondary-risk check.
+      </p>
+    </article>
+
+    <article className="mc-pipeline-step">
+      <span className="mc-pipeline-index">05</span>
+      <div className="mc-pipeline-icon">
+        <CheckCircle2 size={20} />
+      </div>
+      <span className="mc-pipeline-state">DECISION SUMMARY</span>
+      <h3>Decide</h3>
+      <p>
+        {selectedManeuver
+          ? `Option ${selectedManeuver.option} is currently selected.`
+          : "No candidate is currently selected."}
+      </p>
+    </article>
+  </div>
+
+  <p className="mc-small-note">
+    This is an illustrative workflow view. Operational orbital calculations
+    and maneuver validation must come from the backend.
+  </p>
+</section>
+
       </>
     );
   }
@@ -543,6 +683,70 @@ export default function MissionControl({ onLogout }) {
           {renderEarth()}
           {renderRadarAndTelemetry()}
         </div>
+
+<section className="mc-glass-panel mc-satellite-profile">
+  <div className="mc-panel-heading">
+    <div>
+      <span className="mc-eyebrow">SATELLITE PROFILE</span>
+      <h2>Primary Satellite Overview</h2>
+      <p className="mc-muted">
+        Illustrative mission profile for satellite OS-001.
+      </p>
+    </div>
+    <StatusPill tone="cyan">DEMO TELEMETRY</StatusPill>
+  </div>
+
+  <div className="mc-satellite-profile-grid">
+    <article className="mc-profile-metric">
+      <div className="mc-profile-metric-icon">
+        <Satellite size={19} />
+      </div>
+      <div>
+        <span>Object ID</span>
+        <strong>OS-001</strong>
+        <small>Primary satellite</small>
+      </div>
+    </article>
+
+    <article className="mc-profile-metric">
+      <div className="mc-profile-metric-icon">
+        <Activity size={19} />
+      </div>
+      <div>
+        <span>Altitude</span>
+        <strong>{units === "Metric" ? "550 km" : "342 mi"}</strong>
+        <small>Illustrative altitude</small>
+      </div>
+    </article>
+
+    <article className="mc-profile-metric">
+      <div className="mc-profile-metric-icon">
+        <Gauge size={19} />
+      </div>
+      <div>
+        <span>Velocity</span>
+        <strong>{units === "Metric" ? "7.6 km/s" : "4.72 mi/s"}</strong>
+        <small>Illustrative velocity</small>
+      </div>
+    </article>
+
+    <article className="mc-profile-metric">
+      <div className="mc-profile-metric-icon">
+        <Orbit size={19} />
+      </div>
+      <div>
+        <span>Orbit class</span>
+        <strong>LEO</strong>
+        <small>Low Earth Orbit</small>
+      </div>
+    </article>
+  </div>
+
+  <p className="mc-small-note">
+    Values shown are illustrative demo data, not live satellite telemetry.
+  </p>
+</section>
+
         <section className="mc-glass-panel mc-object-panel">
           <div className="mc-panel-heading">
             <div>
@@ -572,30 +776,93 @@ export default function MissionControl({ onLogout }) {
     );
   }
 
-  function renderTracking() {
-    return (
-      <>
-        <div className="mc-main-grid">
-          {renderEarth()}
-          {renderRadarAndTelemetry()}
-        </div>
-        <section className="mc-glass-panel mc-map-panel">
-          <div className="mc-panel-heading">
-            <div>
-              <span className="mc-eyebrow">GROUND TRACK</span>
-              <h2>Global Tracking Map</h2>
-            </div>
-            <StatusPill>ILLUSTRATIVE</StatusPill>
+ function renderTracking() {
+  const trackingTargets = Array.isArray(mockScenario.tracking_targets)
+    ? mockScenario.tracking_targets
+    : [];
+
+  return (
+    <>
+      <div className="mc-main-grid">
+        {renderEarth()}
+        {renderRadarAndTelemetry()}
+      </div>
+
+      <section className="mc-glass-panel mc-map-panel">
+        <div className="mc-panel-heading">
+          <div>
+            <span className="mc-eyebrow">GROUND TRACK</span>
+            <h2>Global Tracking Map</h2>
+            <p className="mc-muted">
+              Illustrative geographic view of the tracking scenario.
+            </p>
           </div>
-          <WorldMap />
+          <StatusPill>ILLUSTRATIVE</StatusPill>
+        </div>
+
+        <WorldMap />
+
+        <p className="mc-small-note">
+          Ground track is schematic and does not represent live satellite
+          coordinates.
+        </p>
+      </section>
+
+      <section className="mc-glass-panel mc-tracked-objects-panel">
+        <div className="mc-panel-heading">
+          <div>
+            <span className="mc-eyebrow">OBJECT CATALOGUE</span>
+            <h2>Tracked Objects</h2>
+            <p className="mc-muted">
+              Objects associated with the current illustrative scenario.
+            </p>
+          </div>
+          <StatusPill>{trackingTargets.length} DEMO OBJECTS</StatusPill>
+        </div>
+
+        {trackingTargets.length > 0 ? (
+          <div className="mc-tracked-object-list">
+            {trackingTargets.map((target) => {
+              const isDebris =
+                String(target.type ?? "").toLowerCase() === "debris";
+              const ObjectIcon = isDebris ? Orbit : Satellite;
+
+              return (
+                <div className="mc-object-row" key={target.id}>
+                  <ObjectIcon size={20} />
+
+                  <div>
+                    <strong>
+                      {target.id} · {target.label}
+                    </strong>
+                    <span>
+                      {isDebris ? "Debris object" : "Satellite object"}
+                      {" · "}Illustrative coordinates:{" "}
+                      {target.latitude}°, {target.longitude}°
+                    </span>
+                  </div>
+
+                  <StatusPill tone={isDebris ? "amber" : "green"}>
+                    {isDebris ? "DEBRIS DEMO" : "SATELLITE DEMO"}
+                  </StatusPill>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
           <p className="mc-small-note">
-            Ground track is schematic and does not represent live satellite
-            coordinates.
+            No illustrative tracking targets are configured for this scenario.
           </p>
-        </section>
-      </>
-    );
-  }
+        )}
+
+        <p className="mc-small-note">
+          Object positions and labels are illustrative, not live tracking
+          telemetry.
+        </p>
+      </section>
+    </>
+  );
+}
 
   function renderMissions() {
     return (
@@ -614,7 +881,16 @@ export default function MissionControl({ onLogout }) {
         <div className="mc-candidate-grid">
           {maneuvers.map((maneuver) => {
             const selected = selectedOption === maneuver.option;
-            const isSafe =
+            const status = String(maneuver.status ?? "").toUpperCase();
+const secondaryRisk = String(maneuver.secondary_risk ?? "").toUpperCase();
+
+const isSafe = status === "ACCEPTABLE" && secondaryRisk === "PASS";
+
+const statusTone = isSafe
+  ? "green"
+  : status === "REJECTED" || secondaryRisk === "FAIL"
+    ? "red"
+    : "amber";
               String(maneuver.status).toUpperCase() === "ACCEPTABLE" &&
               String(maneuver.secondary_risk).toUpperCase() === "PASS";
 
@@ -627,7 +903,7 @@ export default function MissionControl({ onLogout }) {
               >
                 <div className="mc-candidate-top">
                   <span className="mc-option-letter">{maneuver.option}</span>
-                  <StatusPill tone={isSafe ? "green" : "amber"}>
+                  <StatusPill tone={statusTone}>
                     {maneuver.status}
                   </StatusPill>
                 </div>
@@ -640,9 +916,20 @@ export default function MissionControl({ onLogout }) {
                   <span>Risk score</span>
                   <strong>{maneuver.risk_score ?? "—"}/100</strong>
                 </div>
+                <RiskMeter score={maneuver.risk_score} compact />
                 <div className="mc-decision-line">
                   <span>Secondary risk</span>
-                  <strong>{maneuver.secondary_risk ?? "—"}</strong>
+                  <StatusPill
+  tone={
+    secondaryRisk === "PASS"
+      ? "green"
+      : secondaryRisk === "FAIL"
+        ? "red"
+        : "amber"
+  }
+>
+  {maneuver.secondary_risk ?? "—"}
+</StatusPill>
                 </div>
                 <p className="mc-muted mc-decision-reason">{maneuver.reason}</p>
                 <span className="mc-candidate-select">
