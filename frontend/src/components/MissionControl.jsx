@@ -298,6 +298,7 @@ function TrackingRadar() {
         <span
           key={target.id}
           className={`mc-radar-point point-${(index % 3) + 1}`}
+          data-type={target.type}
           style={{
             left: `${target.x}%`,
             top: `${target.y}%`,
