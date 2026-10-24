@@ -407,7 +407,48 @@ export default function MissionControl({ onLogout }) {
             <span className="mc-muted">Illustrative only</span>
           </div>
         )}
-      </section>
+     <div className="mc-orbital-profile">
+  <div className="mc-orbital-profile__heading">
+    <div>
+      <span className="mc-eyebrow">SATELLITE PROFILE</span>
+      <h3>Orbital Parameters</h3>
+      <p>OS-001 · Illustrative mission profile</p>
+    </div>
+
+    <span className="mc-orbital-profile__badge">LEO</span>
+  </div>
+
+  <div className="mc-orbital-profile__grid">
+    <div className="mc-orbital-profile__metric">
+      <span>Orbital Period</span>
+      <strong>~95 <small>min</small></strong>
+      <p>Approximate, circular orbit</p>
+    </div>
+
+    <div className="mc-orbital-profile__metric">
+      <span>Inclination</span>
+      <strong>51.6<small>°</small></strong>
+      <p>Illustrative value</p>
+    </div>
+
+    <div className="mc-orbital-profile__metric">
+      <span>Eccentricity</span>
+      <strong>0.001</strong>
+      <p>Nearly circular example</p>
+    </div>
+
+    <div className="mc-orbital-profile__metric">
+      <span>Orbit Type</span>
+      <strong>LEO</strong>
+      <p>Low Earth Orbit</p>
+    </div>
+  </div>
+
+  <p className="mc-orbital-profile__note">
+    Illustrative values — not live satellite telemetry.
+  </p>
+</div>
+     </section>
     );
   }
 
@@ -519,7 +560,36 @@ export default function MissionControl({ onLogout }) {
               </div>
               <StatusPill>WORLD VIEW</StatusPill>
             </div>
-            <WorldMap />
+            <div className="mc-satellite-imagery">
+  <img
+    className="mc-satellite-imagery__image"
+    src="/satellite-coastline.jpg"
+    alt="Illustrative satellite imagery showing land, ocean, and clouds"
+  />
+
+  <div className="mc-satellite-imagery__overlay">
+    <span className="mc-satellite-imagery__badge">
+      ILLUSTRATIVE SATELLITE IMAGERY
+    </span>
+
+    <div className="mc-satellite-imagery__footer">
+      <div>
+        <span>Source</span>
+        <strong>NASA / MODIS</strong>
+      </div>
+
+      <div>
+        <span>Resolution</span>
+        <strong>375 m</strong>
+      </div>
+
+      <div>
+        <span>Status</span>
+        <strong>DEMO IMAGE</strong>
+      </div>
+    </div>
+  </div>
+</div>
           </section>
 
           <section className="mc-glass-panel mc-decision-panel">

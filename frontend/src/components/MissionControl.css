@@ -3179,3 +3179,222 @@
     0 0 6px rgba(74, 229, 213, 0.75),
     0 0 13px rgba(74, 229, 213, 0.3);
 }
+/* Satellite imagery preview */
+.mc-satellite-imagery {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  background: #061220;
+  border-radius: 0 0 12px 12px;
+}
+
+.mc-satellite-imagery__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.08) contrast(1.06);
+}
+
+.mc-satellite-imagery__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 12, 25, 0.68) 0%,
+    transparent 30%,
+    transparent 55%,
+    rgba(3, 12, 25, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.mc-satellite-imagery__badge {
+  align-self: flex-start;
+  padding: 7px 10px;
+  border: 1px solid rgba(103, 232, 249, 0.4);
+  border-radius: 6px;
+  background: rgba(4, 22, 38, 0.82);
+  color: #8beaff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.mc-satellite-imagery__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-end;
+}
+
+.mc-satellite-imagery__footer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mc-satellite-imagery__footer span {
+  color: #b5c8db;
+  font-size: 11px;
+}
+
+.mc-satellite-imagery__footer strong {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .mc-satellite-imagery {
+    height: 280px;
+  }
+
+  .mc-satellite-imagery__overlay {
+    padding: 10px;
+  }
+
+  .mc-satellite-imagery__footer {
+    gap: 14px;
+  }
+}
+/* Satellite Orbital Profile */
+.mc-orbital-profile {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22px 20px 16px;
+  border-top: 1px solid rgba(83, 164, 202, 0.24);
+  background: linear-gradient(
+    135deg,
+    rgba(8, 26, 44, 0.96),
+    rgba(4, 14, 29, 0.92)
+  );
+}
+
+.mc-orbital-profile__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.mc-orbital-profile__heading h3 {
+  margin: 7px 0 5px;
+  color: #e8f6ff;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.mc-orbital-profile__heading p {
+  margin: 0;
+  color: #91aabe;
+  font-size: 12px;
+}
+
+.mc-orbital-profile__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 7px 11px;
+  border: 1px solid rgba(76, 220, 246, 0.42);
+  border-radius: 8px;
+  background: rgba(25, 117, 148, 0.16);
+  color: #7ae8ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.mc-orbital-profile__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mc-orbital-profile__metric {
+  min-width: 0;
+  padding: 15px 13px;
+  border: 1px solid rgba(91, 151, 190, 0.2);
+  border-radius: 10px;
+  background: linear-gradient(
+    145deg,
+    rgba(18, 45, 66, 0.72),
+    rgba(7, 22, 39, 0.8)
+  );
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.mc-orbital-profile__metric:hover {
+  transform: translateY(-2px);
+  border-color: rgba(89, 220, 248, 0.48);
+  background: rgba(14, 43, 64, 0.92);
+}
+
+.mc-orbital-profile__metric > span {
+  display: block;
+  margin-bottom: 10px;
+  color: #9fb9cb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mc-orbital-profile__metric > strong {
+  display: block;
+  color: #f0f9ff;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.mc-orbital-profile__metric > strong small {
+  color: #8bdff2;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mc-orbital-profile__metric > p {
+  margin: 9px 0 0;
+  color: #819caf;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.mc-orbital-profile__note {
+  margin: 14px 0 0;
+  color: #7893a7;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .mc-orbital-profile__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .mc-orbital-profile {
+    padding: 18px 12px 14px;
+  }
+
+  .mc-orbital-profile__grid {
+    gap: 8px;
+  }
+
+  .mc-orbital-profile__metric {
+    padding: 12px 10px;
+  }
+}
