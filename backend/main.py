@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI
 
 from backend.orbital_engine import calculate_closest_approach
@@ -8,11 +8,21 @@ from backend.maneuver_engine import evaluate_maneuvers
 from backend.two_object_simulator import run_demo
 from backend.secondary_screening import run_demo as run_secondary_screening_demo
 app = FastAPI(
+    
     title="ORBIT-SHIELD AI",
     description="Satellite Collision Avoidance Simulation API",
     version="0.3.0",
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def home():
@@ -70,6 +80,10 @@ def get_demo_conjunction():
         "tca_hours": round(result["tca_hours"], 4),
         "tca_seconds": round(result["tca_hours"] * 3600.0, 2),
         "miss_distance_km": round(result["miss_distance_km"], 6),
+        "position_a_km": result["position_a_km"],
+        "velocity_a_km_s": result["velocity_a_km_s"],
+        "position_b_km": result["position_b_km"],
+        "velocity_b_km_s": result["velocity_b_km_s"],
         "risk_level": "UNASSESSED",
         "maneuvers": [],
         "recommended_option": None,

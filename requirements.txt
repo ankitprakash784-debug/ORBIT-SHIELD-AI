@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+sgp4==2.27
+numpy
+pytest
+astropy==8.0.2

@@ -78,10 +78,10 @@ def find_sampled_closest_approach(
         elapsed_seconds = index * step_seconds
         minutes_since_epoch = elapsed_seconds / 60.0
 
-        position_a, _ = propagate_position(
+        position_a, velocity_a = propagate_position(
             satellite, minutes_since_epoch
         )
-        position_b, _ = propagate_position(
+        position_b, velocity_b = propagate_position(
             debris, minutes_since_epoch
         )
 
@@ -92,8 +92,11 @@ def find_sampled_closest_approach(
                 "tca_hours": elapsed_seconds / 3600.0,
                 "tca_seconds": elapsed_seconds,
                 "miss_distance_km": separation,
+                "position_a_km": list(position_a),
+                "velocity_a_km_s": list(velocity_a),
+                "position_b_km": list(position_b),
+                "velocity_b_km_s": list(velocity_b),
             }
-
     return {
         "scenario_id": "SYNTHETIC-SGP4-001",
         "data_type": "synthetic_modified_archival_tle",
@@ -102,6 +105,10 @@ def find_sampled_closest_approach(
         "tca_hours": best["tca_hours"],
         "tca_seconds": best["tca_seconds"],
         "miss_distance_km": best["miss_distance_km"],
+                "position_a_km": best["position_a_km"],
+        "velocity_a_km_s": best["velocity_a_km_s"],
+        "position_b_km": best["position_b_km"],
+        "velocity_b_km_s": best["velocity_b_km_s"],
         "method": "SGP4 with sampled closest-approach search",
         "warning": (
             "Not real tracking data. TCA is limited by the sampling "
